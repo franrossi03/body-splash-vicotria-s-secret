@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Body Splash Velvet Petals</title>
+  <style>
+    :root {
+      --bg: #fff7fb;
+      --panel: #ffffff;
+      --soft-pink: #f7dbe7;
+      --pink: #e8bfd0;
+      --rose: #c886a6;
+      --deep: #5b3a4b;
+      --gold: #c7a45c;
+      --text: #3d2a35;
+      --muted: #7a6470;
+      --shadow: 0 20px 45px rgba(110, 67, 89, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, #ffe8f2 0%, transparent 28%),
+        radial-gradient(circle at bottom right, #f7dbe7 0%, transparent 26%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200, 134, 166, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner,
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--deep);
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 134, 166, 0.18);
+      box-shadow: 0 10px 24px rgba(110, 67, 89, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--deep);
+      background: #fff0f6;
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      color: white;
+      background: linear-gradient(135deg, var(--deep), #7d4f67);
+      box-shadow: 0 10px 20px rgba(91, 58, 75, 0.2);
+    }
+
+    .hero {
+      padding: 36px 0 60px;
+    }
+
+    .breadcrumbs {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .gallery,
+    .details,
+    .info-card {
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery {
+      padding: 26px;
+      border: 1px solid rgba(200, 134, 166, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 620px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(247,219,231,0.62));
+      z-index: 0;
+    }
+
+    .gallery img {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 430px);
+      max-height: 540px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 40px rgba(121, 76, 96, 0.18));
+      border-radius: 18px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 2;
+      background: linear-gradient(135deg, var(--gold), #e8cf93);
+      color: white;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(199, 164, 92, 0.28);
+    }
+
+    .details {
+      padding: 34px;
+      border: 1px solid rgba(200, 134, 166, 0.14);
+    }
+
+    .collection {
+      color: var(--rose);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.05;
+      color: var(--deep);
+    }
+
+    .subtitle {
+      margin: 10px 0 18px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .price-wrap {
+      display: flex;
+      align-items: end;
+      gap: 14px;
+      margin: 18px 0 26px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--deep);
+    }
+
+    .price-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, rgba(200,134,166,0.2), rgba(200,134,166,0.05));
+      margin: 24px 0;
+    }
+
+    .notes {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .note-chip {
+      background: #fff0f6;
+      color: var(--deep);
+      border: 1px solid rgba(200, 134, 166, 0.18);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff7fb;
+      border: 1px solid rgba(200, 134, 166, 0.24);
+      border-radius: 999px;
+      padding: 8px;
+    }
+
+    .qty-box button {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: white;
+      color: var(--deep);
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(110, 67, 89, 0.08);
+      transition: 0.2s ease;
+    }
+
+    .qty-box button:hover {
+      transform: translateY(-1px);
+    }
+
+    .qty-box span {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .cta-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border: none;
+      border-radius: 999px;
+      padding: 18px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--deep), #7d4f67);
+      color: white;
+      box-shadow: 0 14px 28px rgba(91, 58, 75, 0.28);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--deep);
+      border: 1px solid rgba(200, 134, 166, 0.25);
+      min-width: 58px;
+    }
+
+    .shipping {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .info-card {
+      padding: 24px;
+      border: 1px solid rgba(200, 134, 166, 0.14);
+      margin-top: 22px;
+    }
+
+    .lower-grid .info-card {
+      margin-top: 0;
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      color: var(--deep);
+      font-size: 1.15rem;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.97rem;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 16px 40px;
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--deep);
+      color: white;
+      padding: 14px 18px;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(60, 36, 49, 0.26);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.25s ease;
+      font-size: 0.95rem;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .product-grid,
+      .lower-grid,
+      .cta-group {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        min-height: 420px;
+      }
+
+      .topbar-inner {
+        justify-content: center;
+      }
+
+      .nav {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Body Splash Boutique</div>
+
+      <nav class="nav">
+        <a href="#inicio" class="nav-link active">Inicio</a>
+        <a href="#fragancias" class="nav-link">Fragancias</a>
+        <a href="#promos" class="nav-link">Promos</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero" id="inicio">
+    <div class="container">
+      <div class="breadcrumbs">Inicio / Fragancias / Body Splash</div>
+
+      <section class="product-grid">
+        <div class="gallery">
+          <div class="badge">Más vendido</div>
+          <img
+            src="https://victoriassecretbeautyar.vtexassets.com/arquivos/ids/170783-800-1067?v=638031876061230000&width=800&height=1067&aspect=true"
+            alt="Body Splash Velvet Petals de Victoria's Secret"
+          />
+        </div>
+
+        <div class="details">
+          <div class="collection">Victoria's Secret</div>
+          <h1>Body Splash Velvet Petals</h1>
+
+          <p class="subtitle">
+            Una fragancia delicada, femenina y elegante. Ideal para usar todos los días
+            y darle a tu rutina un toque fresco y sofisticado.
+          </p>
+
+          <div class="price-wrap">
+            <div class="price">$34.000</div>
+            <div class="price-note">Precio por unidad</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="notes">
+            <span class="note-chip">Bruma corporal</span>
+            <span class="note-chip">250 ml</span>
+            <span class="note-chip">Original</span>
+          </div>
+
+          <div class="qty-row">
+            <strong>Cantidad</strong>
+            <div class="qty-box">
+              <button onclick="cambiarCantidad(-1)">−</button>
+              <span id="cantidad">1</span>
+              <button onclick="cambiarCantidad(1)">+</button>
+            </div>
+          </div>
+
+          <div class="cta-group">
+            <button class="btn-primary" onclick="agregarAlCarrito()">
+              Agregar al carrito
+            </button>
+            <button class="btn-secondary" onclick="comprarAhora()">
+              ❤
+            </button>
+          </div>
+
+          <p class="shipping">
+            Envíos a todo Argentina. Podés consultar disponibilidad y medios de pago
+            por mensaje o redes sociales.
+          </p>
+        </div>
+      </section>
+
+      <section class="lower-grid" id="fragancias">
+        <article class="info-card">
+          <h3>Descripción</h3>
+          <p>
+            Velvet Petals es uno de los body splash más elegidos por su aroma suave,
+            dulce y encantador. Perfecto para llevar en la cartera o usar después de
+            bañarte.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Detalles del producto</h3>
+          <ul>
+            <li>Marca: Victoria's Secret</li>
+            <li>Presentación: Body Splash</li>
+            <li>Contenido: 250 ml</li>
+            <li>Precio unitario: $34.000 ARS</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>Por qué te va a encantar</h3>
+          <p>
+            Tiene una presentación delicada, un aroma duradero y un estilo elegante
+            que combina con cualquier ocasión.
+          </p>
+        </article>
+      </section>
+
+      <section id="promos">
+        <article class="info-card">
+          <h3>Promociones</h3>
+          <p id="promo-text">
+            Llevando 2 unidades obtenés un descuento especial del 10%.
+          </p>
+          <button
+            class="btn-primary"
+            style="margin-top: 10px; width: 100%;"
+            onclick="aplicarPromo()"
+          >
+            Aplicar promo
+          </button>
+        </article>
+      </section>
+
+      <section id="contacto">
+        <article class="info-card">
+          <h3>Contacto</h3>
+          <p>
+            Podés escribirnos para consultar stock, medios de pago y envíos.
+          </p>
+
+          <div class="cta-group" style="margin-top: 14px;">
+            <button
+              class="btn-primary"
+              onclick="window.location.href='mailto:ventas@bodysplash.com'"
+            >
+              Enviar mail
+            </button>
+
+            <button class="btn-secondary" onclick="copiarWhatsApp()">
+              WhatsApp
+            </button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let cantidad = 1;
+    const precioUnitario = 34000;
+
+    function cambiarCantidad(valor) {
+      cantidad += valor;
+
+      if (cantidad < 1) {
+        cantidad = 1;
+      }
+
+      document.getElementById("cantidad").textContent = cantidad;
+    }
+
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById("toast");
+      toast.textContent = mensaje;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    function agregarAlCarrito() {
+      const total = precioUnitario * cantidad;
+      mostrarToast(
+        `Agregaste ${cantidad} unidad(es) al carrito. Total: $${total.toLocaleString("es-AR")}`
+      );
+    }
+
+    function comprarAhora() {
+      const total = precioUnitario * cantidad;
+      mostrarToast(
+        `Compra iniciada. Total a pagar: $${total.toLocaleString("es-AR")}`
+      );
+    }
+
+    function aplicarPromo() {
+      if (cantidad < 2) {
+        mostrarToast("La promo se aplica comprando 2 o más unidades.");
+        return;
+      }
+
+      const total = precioUnitario * cantidad;
+      const totalConDescuento = total * 0.9;
+
+      document.getElementById("promo-text").textContent =
+        `Promo aplicada: ahora pagás $${totalConDescuento.toLocaleString("es-AR")} por ${cantidad} unidades.`;
+
+      mostrarToast("Descuento del 10% aplicado correctamente.");
+    }
+
+    function copiarWhatsApp() {
+      navigator.clipboard.writeText("+54 9 353 0000000");
+      mostrarToast("Número de WhatsApp copiado.");
+    }
+
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.forEach(item => item.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
